@@ -1,3 +1,91 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source("../..");
+
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Poppins", "Helvetica", "Arial", sans-serif;
+
+  --color-primary-50: #E9EAEC;
+  --color-primary-100: #D3D5D9;
+  --color-primary-200: #BDBFC6;
+  --color-primary-300: #A7AAB3;
+  --color-primary-400: #9295A0;
+  --color-primary-500: #7C808C;
+  --color-primary-600: #666B79;
+  --color-primary-700: #505566;
+  --color-primary-800: #3A4053;
+  --color-primary-900: #242B40;
+
+  --color-secondary-50: #FDF7E8;
+  --color-secondary-100: #FBEFD0;
+  --color-secondary-200: #F7DFA1;
+  --color-secondary-300: #F3D077;
+  --color-secondary-400: #EFC048;
+  --color-secondary-500: #EBB11A;
+  --color-secondary-600: #C08F11;
+  --color-secondary-700: #916C0D;
+  --color-secondary-800: #5E4608;
+  --color-secondary-900: #2F2304;
+
+  --color-light_gold-50: #FFFCF5;
+  --color-light_gold-100: #FFF9EB;
+  --color-light_gold-200: #FFF3D6;
+  --color-light_gold-300: #FFEEC2;
+  --color-light_gold-400: #FFE8AD;
+  --color-light_gold-500: #FFE39B;
+  --color-light_gold-600: #FFCB47;
+  --color-light_gold-700: #F5AF00;
+  --color-light_gold-800: #A37500;
+  --color-light_gold-900: #523A00;
+
+  /* Tailwind v3 values for the built-in colors this site uses. v4's defaults
+     differ slightly, so these keep the site looking the same. */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-blue-500: #3b82f6;
+}
+
+/* Tailwind v3 base behaviors the templates rely on */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* The typography plugin ships v4's gray values; point it at the grays above. */
+@utility prose {
+  --tw-prose-body: var(--color-gray-700);
+  --tw-prose-headings: var(--color-gray-900);
+  --tw-prose-lead: var(--color-gray-600);
+  --tw-prose-links: var(--color-gray-900);
+  --tw-prose-bold: var(--color-gray-900);
+  --tw-prose-counters: var(--color-gray-500);
+  --tw-prose-bullets: var(--color-gray-300);
+  --tw-prose-hr: var(--color-gray-200);
+  --tw-prose-quotes: var(--color-gray-900);
+  --tw-prose-quote-borders: var(--color-gray-200);
+  --tw-prose-captions: var(--color-gray-500);
+  --tw-prose-code: var(--color-gray-900);
+  --tw-prose-pre-code: var(--color-gray-200);
+  --tw-prose-pre-bg: var(--color-gray-800);
+  --tw-prose-th-borders: var(--color-gray-300);
+  --tw-prose-td-borders: var(--color-gray-200);
+}

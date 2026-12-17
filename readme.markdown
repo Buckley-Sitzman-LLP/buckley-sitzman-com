@@ -4,8 +4,10 @@
 
 ## Install and Setup
 
-Run `yarn install` to get all dependencies running. You may also need to do
-`asdf install` to install dependencies of yarn.
+This project uses Node 24 (see `.nvmrc` and `.tool-versions`) and Yarn 1. Run
+`asdf install` (or `nvm use`) to get the right Node version, then `yarn install`
+to get all dependencies. Use Yarn rather than npm: `yarn.lock` is the lockfile
+that Netlify builds from.
 
 ## Running Locally
 
@@ -51,7 +53,7 @@ We make use of:
 
 + Eleventy for the site itself
 + Nunjucks for templating
-+ TailwindCSS for styles
++ TailwindCSS v4 for styles (theme lives in `src/assets/styles/tailwind.css`)
 + AlpineJS for little bits of JS
 + Our wonderful and delicious brains
 
@@ -175,7 +177,9 @@ items:
 
 Team members are stored in `src/people/people.md`. To add a new team member, add an item to the `members` array in the YAML frontmatter.
 
-**Image requirements:** Headshot photos should be 600x900 pixels at 72 PPI.
+**Image requirements:** Headshot photos should be 2:3 portraits, ideally 800x1200
+pixels, saved as `img/people/first_last.jpg`. The CMS uploads headshots to
+`img/people/` but does not resize or rename them, so do that before uploading.
 
 ### Team Member Example
 
@@ -330,7 +334,7 @@ Pa11y reports issues by WCAG level:
 
 Common issues and fixes:
 - **Missing alt attribute** - Add `alt="description"` for informative images or `alt=""` for decorative images
-- **Insufficient contrast** - Check color combinations in `tailwind.config.js`
+- **Insufficient contrast** - Check color combinations in `src/assets/styles/tailwind.css`
 - **Missing form labels** - Ensure all inputs have associated `<label>` elements
 
 ### Comprehensive Audit (All Tools)

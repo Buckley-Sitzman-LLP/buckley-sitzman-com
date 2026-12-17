@@ -13,7 +13,6 @@ media_folder: "img/"           # Where images are stored in repo
 public_folder: "/img/"         # Path to images in built site
 display_url: "https://buckleysitzman.com"
 site_url: "https://buckleysitzman.com"
-search: false
 
 collections:
   # File collections - each collection is a single file with an array of items
@@ -98,7 +97,7 @@ collections:
               - { label: "Path Name", name: "short_name", widget: "string" }
               - { label: "Job Title", name: "job_title", widget: "string", required: false }
               - { label: "Email", name: "email_address", widget: "string", required: false }
-              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image", name: "image", widget: "image", media_folder: "/img/people", public_folder: "/img/people" }
               - { label: "Bio", name: "body", widget: "markdown" }
               - { label: "Permalink", name: "permalink", widget: "hidden", default: false }
 
