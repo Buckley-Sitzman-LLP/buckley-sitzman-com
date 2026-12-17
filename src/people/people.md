@@ -222,7 +222,7 @@ members:
     short_name: Ryan Kramer
     job_title: ''
     email_address: ''
-    image: /img/Ryan.jpg
+    image: /img/people/ryan_kramer.jpg
     body: |-
       Ryan grew up in Albion, Nebraska, and joined Buckley &amp; Sitzman as an intern in 2024 before transitioning to a full-time remote role in 2026. He earned his bachelor's degree in Business Administration from the University of Nebraska–Lincoln in 2025 and completed his Master of Public Accountancy in 2026.
 

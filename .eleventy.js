@@ -1,4 +1,4 @@
-const htmlmin = require("html-minifier");
+const htmlmin = require("html-minifier-terser");
 const {DateTime} = require("luxon");
 const util = require("util")
 const MarkdownIt = require("markdown-it");
@@ -116,13 +116,13 @@ module.exports = function(eleventyConfig) {
   });
 
   // Minify HTML by removing whitespace, etc.
-  eleventyConfig.addTransform("htmlmin", function (content, outputPath) {
+  eleventyConfig.addTransform("htmlmin", async function (content, outputPath) {
     if (
       process.env.ELEVENTY_PRODUCTION &&
       outputPath &&
       outputPath.endsWith(".html")
     ) {
-      let minified = htmlmin.minify(content, {
+      let minified = await htmlmin.minify(content, {
         useShortDoctype: true,
         removeComments: true,
         collapseWhitespace: true,

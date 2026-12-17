@@ -5,17 +5,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Build Commands
 
 ```bash
-npm run start      # Dev server with hot reload (localhost:8080)
-npm run build      # Production build (outputs to _site/)
+yarn install     # Install dependencies (Yarn 1; yarn.lock is the lockfile, don't use npm)
+yarn start       # Dev server with hot reload (localhost:8080)
+yarn build       # Production build (outputs to _site/)
 ```
 
-The start command runs Eleventy in watch mode and PostCSS watcher in parallel.
+The start command runs Eleventy in watch mode and the Tailwind CLI watcher in parallel. Node 24 is required (`.nvmrc` for Netlify, `.tool-versions` for asdf).
 
 ## Technology Stack
 
 - **Static Site Generator:** Eleventy (11ty) v3
 - **Templating:** Nunjucks (.njk files)
-- **Styling:** TailwindCSS with forms, typography, and aspect-ratio plugins
+- **Styling:** TailwindCSS v4 (CLI, CSS-based config) with forms and typography plugins
 - **Client Interactivity:** AlpineJS (via CDN)
 - **CMS:** Sveltia CMS (Git-backed, admin at `/admin`)
 - **Deployment:** Netlify (deploys `_site/` directory)
@@ -42,7 +43,7 @@ Each collection file contains a YAML array in frontmatter. The `.eleventy.js` co
 
 ### Styling
 
-TailwindCSS entry point is `src/assets/styles/tailwind.css`. Custom theme colors (primary, secondary, light_gold) and Poppins font are configured in `tailwind.config.js`.
+TailwindCSS entry point and configuration is `src/assets/styles/tailwind.css` (there is no `tailwind.config.js` or PostCSS config). Custom theme colors (primary, secondary, light_gold) and the Poppins font are defined in its `@theme` block. That file also pins the gray and blue shades and a few base styles to their Tailwind v3 values so the design stays unchanged; `prose` colors are overridden there too.
 
 ### Client-Side Behavior
 
@@ -52,7 +53,7 @@ AlpineJS handles all interactivity (mobile menu, service card expansion, scroll 
 
 - `readme.markdown` - Project README (not README.md)
 - `.eleventy.js` - Eleventy config, collection definitions, shortcodes
-- `tailwind.config.js` - Custom theme configuration
+- `src/assets/styles/tailwind.css` - Tailwind theme, plugins, and base styles
 - `admin/config.yml` - Sveltia CMS field definitions
 - `admin/index.html` - Sveltia CMS loader
 - `netlify.toml` - Deployment configuration
@@ -78,14 +79,14 @@ Collections are configured as **file collections** (not folder collections) in `
 **Important Notes:**
 - All list fields have `required: false` to allow empty arrays
 - File collections prevent Sveltia from deleting files when arrays become empty
-- Images are stored in the `img/` directory and committed to Git
+- Images are stored in the `img/` directory and committed to Git. Headshots go in `img/people/` as `first_last.jpg`, 800x1200
 - Changes commit directly to the `main` branch (no PR workflow)
 
 ### Troubleshooting
 
 **Empty collections:** If a collection becomes empty, the file will be preserved with an empty array (e.g., `items: []`). This is intentional to prevent site crashes.
 
-**Image uploads:** Images should upload to the `img/` directory. Verify the `media_folder` and `public_folder` settings in `admin/config.yml` if issues occur.
+**Image uploads:** Images should upload to the `img/` directory, except headshots, which go to `img/people/` (set on the People image field). Verify the `media_folder` and `public_folder` settings in `admin/config.yml` if issues occur.
 
 ## Plans
 
