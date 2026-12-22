@@ -151,6 +151,13 @@ members:
     image: /img/people/madisyn_matthews.jpg
     body: Madisyn grew up in Minden, Nebraska.  She graduated from Doane University, in Crete, Nebraska, with a Bachelor of Arts degree in both Accounting and Business Administration in May 2019. She joined Buckley &amp; Sitzman after graduation. She is a member of the Nebraska Society of Certified Public Accountants. Madisyn resides in Lincoln with her husband and two dogs. She enjoys walking her dogs, game night with friends, and Ryan Reynolds movies.
     permalink: false
+  - name: Zach A. Turner, CPA
+    short_name: Zach Turner
+    job_title: ''
+    email_address: ''
+    image: /img/people/Zach - collar.png
+    body: Zach joined Buckley &amp; Sitzman in 2025 after spending almost two years with the firm as an intern. Zach grew up in Crete and is the youngest of five siblings. He graduated from Doane University in 2024 with degrees in Accounting and Business Administration. While at Doane, he was a member of the Track and Field team, competing in sprints and hurdles and serving as team captain for three years. Outside the office, Zach enjoys spending time with friends and family, staying active through running, and working to improve his golf game. He's excited to continue learning and building strong relationships with clients.
+    permalink: false
   - name: Aubrey Kendall
     short_name: Aubrey Kendall
     job_title: ''
@@ -200,13 +207,6 @@ members:
       Cameron grew up in North Platte, Nebraska, and joined Buckley &amp; Sitzman in 2023 after graduating from Chadron State College with a degree in Accounting. He previously worked for a year in public accounting while finishing his degree, and lives in Lincoln.
 
       When not at work, Cameron likes to spend quality time with family and friends. He also enjoys physical activities like running, lifting weights, and playing tennis. He's a passionate fan of Husker sports.
-    permalink: false
-  - name: Zach Turner
-    short_name: Zach Turner
-    job_title: ''
-    email_address: ''
-    image: /img/people/zach_turner.jpg
-    body: Zach joined Buckley &amp; Sitzman in 2025 after spending almost two years with the firm as an intern. Zach grew up in Crete and is the youngest of five siblings. He graduated from Doane University in 2024 with degrees in Accounting and Business Administration. While at Doane, he was a member of the Track and Field team, competing in sprints and hurdles and serving as team captain for three years. Outside the office, Zach enjoys spending time with friends and family, staying active through running, and working to improve his golf game. He's excited to continue learning and building strong relationships with clients.
     permalink: false
   - name: Ben Gregan
     short_name: Ben Gregan
